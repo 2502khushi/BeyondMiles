@@ -1,33 +1,38 @@
 <% layout("layouts/boilerplate") %>
 <div class="row">
     <div class="col-8 offset-2 ">
-    <form action="/listings" method="post">
+    <form action="/listings" method="post" novalidate class="needs-validation">
         <div class="mb-3">
          <label for="title" class="form-label">Title</label>
-         <input type="text" name="listing[title]" placeholder="Add a catchy title" class="form-control">
+         <input type="text" name="listing[title]" placeholder="Add a catchy title" class="form-control" required>
+        <div class="valid-feedback">Title looks good.</div>
         </div>
         <div class="mb-3">
         <label for="Description" class="form-label">Description</label>
-        <textarea name="listing[description]" placeholder="enter description" class="form-control"></textarea>
+        <textarea name="listing[description]" placeholder="enter description" class="form-control" required></textarea>
+        <div class="invalid-feedback">Please enter a short description.</div>    
         </div>
         <div class="mb-3">
         <label for="Image" class="form-label">Image</label>
-        <input type="text" name="listing[image]" placeholder="enter image URL/Link " class="form-control">
+        <input type="text" name="listing[image]" placeholder="enter image URL/Link " class="form-control" >
         </div>
         <div class="row">
             <div class="mb-3 col-md-4">
             <label for="Price" class="form-label">Price</label>
-            <input type="number" name="listing[price]" placeholder="1200" class="form-control">
-            </div>
+            <input  name="listing[price]" placeholder="1200" class="form-control" required>
+        <div class="invalid-feedback">Price should be valid.</div>    
+        </div>
             <div class="mb-3 col-md-8">
             <label for="Country" class="form-label">Country</label>
-            <input type="text" name="listing[country]" placeholder="India" class="form-control">
-            </div>
+            <input type="text" name="listing[country]" placeholder="India" class="form-control" required>
+        <div class="invalid-feedback">Country name should be valid.</div>    
+         </div>
         </div>
         
         <div class="mb-3">
         <label for="Location" class="form-label">Location</label>
-        <input type="text" name="listing[location]" placeholder="Jaipur,Rajasthan" class="form-control">
+        <input type="text" name="listing[location]" placeholder="Jaipur,Rajasthan" class="form-control" required>
+        <div class="invalid-feedback">Location name should be valid.</div>    
         </div>
         
         <br><br>
