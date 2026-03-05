@@ -36,6 +36,10 @@ router.get(
     const data = await Listing.findOne({ _id: req.params.id }).populate(
       "reviews",
     );
+    if(!data){
+    req.flash("error","Listing you are trying to access does not exist!")
+    return res.redirect("/listings")
+    }
     res.render("./listings/show.ejs", { listing: data });
   }),
 );
@@ -48,6 +52,7 @@ router.post(
     const newlisting = new Listing(req.body.listing);
     await newlisting.save();
     //console.log(newlisting);
+    req.flash("success","New Listing Added!")
     res.redirect("/listings");
   }),
 );
@@ -59,6 +64,10 @@ router.get(
     const id = req.params.id;
     const listing = await Listing.findOne({ _id: id });
     //console.log(listing);
+    if(!listing){
+    req.flash("error","Listing you are trying to access does not exist!")
+    return res.redirect("/listings")
+    }
     res.render("./listings/edit.ejs", { listing });
   }),
 );
@@ -70,6 +79,7 @@ router.put(
   wrapAsync(async (req, res) => {
     const id = req.params.id;
     await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+    req.flash("success","Listing Updated!")
     res.redirect(`/listings/${id}`);
   }),
 );
@@ -81,6 +91,7 @@ router.delete(
     const id = req.params.id;
     let deletedListing = await Listing.findByIdAndDelete(id);
     // console.log(deletedListing);
+    req.flash("success","Listing Deleted!")
     res.redirect("/listings");
   }),
 );
