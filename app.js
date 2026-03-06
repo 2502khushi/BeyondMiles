@@ -7,6 +7,9 @@ const ejsMate = require("ejs-mate");
 const cookieParser=require("cookie-parser")
 const session=require("express-session")
 const flash=require("connect-flash")
+const passport=require("passport")
+const LocalStrategy=require("passport-local");
+const User=require("./models/user.js")
 
 const sessionObject={
   secret:"mysecretkey",
@@ -19,8 +22,9 @@ const sessionObject={
   }
 }
 
-const listings = require("./routes/listings.js");
-const reviews = require("./routes/review.js");
+const listingsRouter = require("./routes/listings.js");
+const reviewsRouter = require("./routes/review.js");
+const userRouter = require("./routes/user.js");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -28,9 +32,16 @@ app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
+
 app.use(cookieParser())
 app.use(session(sessionObject))
 app.use(flash())
+
+app.use(passport.initialize())
+app.use(passport.session())
+passport.use(new LocalStrategy(User.authenticate()))
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser())
 
 
 async function main() {
@@ -52,9 +63,18 @@ app.use((req,res,next)=>{
   res.locals.errMsg=req.flash("error");
   next()
 })
-app.use("/listings", listings);
-app.use("/listings/:id/reviews", reviews);
+app.use("/listings", listingsRouter);
+app.use("/listings/:id/reviews", reviewsRouter);
+app.use("/", userRouter);
 
+// app.use("/demouser",async(req,res)=>{
+//   const fakeUser=new User({
+//     email:"fake@gmail.com",
+//     username:"fake"
+//   })
+//   let f=await User.register(fakeUser,"abcd");
+//   res.send(f)
+// })
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong!!" } = err;
   // res.status(statusCode).send(message)
