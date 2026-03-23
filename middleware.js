@@ -13,8 +13,15 @@ module.exports.isLoggedIn = (req, res, next) => {
   }
   next();
 };
+// module.exports.saveRedirectUrl = (req, res, next) => {
+//   if (req.session.redirectUrl) res.locals.redirectUrl = req.session.redirectUrl;
+//   next();
+// };
 module.exports.saveRedirectUrl = (req, res, next) => {
-  if (req.session.redirectUrl) res.locals.redirectUrl = req.session.redirectUrl;
+  if (req.session.redirectUrl) {
+    res.locals.redirectUrl = req.session.redirectUrl;
+    delete req.session.redirectUrl; // important
+  }
   next();
 };
 module.exports.isOwner = async (req, res, next) => {
