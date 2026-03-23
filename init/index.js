@@ -1,8 +1,17 @@
 const mongoose=require("mongoose");
 const initData=require("./data.js");
 const Listing = require("../models/listing.js");
+
+require("dotenv").config();
+
+const dbUrl = process.env.ATLAS_DB_URL;
+
+if (!dbUrl) {
+  throw new Error("ATLAS_DB_URL is required in .env");
+}
+
 async function main() {
-  await mongoose.connect("mongodb://127.0.0.1:27017/beyondMiles");
+  await mongoose.connect(dbUrl);
 }
 main()
   .then(() => {
@@ -13,7 +22,6 @@ main()
   });
   const initDb=async ()=>{
     await Listing.deleteMany({});
-    initData.data=initData.data.map((obj)=>({...obj,owner:"69aa6887937e82457ff10c40"}))
     await Listing.insertMany(initData.data);
     console.log("data was initialised");
     
